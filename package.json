@@ -1,0 +1,37 @@
+{
+  "name": "comtrading",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "PORT=5174 tsx server/index.ts",
+    "dev:shared": "PORT=5174 tsx --env-file=.env.local server/index.ts",
+    "build:web": "vite build --config vite.client.config.ts",
+    "build:fn": "node scripts/bundle-netlify-function.mjs",
+    "build": "npm run build:web && npm run build:fn",
+    "test": "echo \"commodity terminal: index tests skipped\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.6",
+    "@fontsource/ibm-plex-sans": "^5.2.6",
+    "express": "^4.21.2",
+    "lightweight-charts": "^4.2.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "serverless-http": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.15.3",
+    "@types/react": "^18.3.20",
+    "@types/react-dom": "^18.3.6",
+    "@vitejs/plugin-react": "^4.4.1",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

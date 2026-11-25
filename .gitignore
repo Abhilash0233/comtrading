@@ -1,0 +1,10 @@
+node_modules
+data
+.vercel
+.env
+.env.*
+.cursor
+.DS_Store
+
+# Local Netlify folder
+.netlify
