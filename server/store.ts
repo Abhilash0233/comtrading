@@ -23,10 +23,13 @@ function fileFor(id: PaperBookId): string {
   return path.join(root, "book.json");
 }
 
+/** Name of this app's record in the shared paper-book store; Terading uses "live" and "options". */
+const REMOTE_ID: Record<PaperBookId, string> = { live: "commodities" };
+
 function remoteUrl(id: PaperBookId): string {
   const base = process.env.BOOK_URL!;
   const join = base.includes("?") ? "&" : "?";
-  return `${base}${join}id=${id}`;
+  return `${base}${join}id=${REMOTE_ID[id]}`;
 }
 
 async function remoteReadRaw(id: PaperBookId): Promise<unknown | null> {
